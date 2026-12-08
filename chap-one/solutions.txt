@@ -35,6 +35,12 @@ qsort (x:xs) = qsort larger ++ [x] ++ qsort smaller
         larger = [b | b <- xs, b > x]
 
 5. 
+qsort [] = []
+qsort (x:xs) = qsort smaller ++ [x] ++ qsort larger
+    where
+        smaller = [a | a <- xs, a <= x]
+        larger = [b | b <- xs, b > x]
+
 Replacing <= with < from the original qsort definition removes duplicate list entries.
 qsort [2, 2, 3, 1, 1]
 = qsort [1, 1] ++ [2] ++ qsort [3]                                          { application of qsort }
